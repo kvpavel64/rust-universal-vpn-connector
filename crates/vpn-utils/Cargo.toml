@@ -1,0 +1,10 @@
+[package]
+name = "vpn-utils"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Shared utility types and helpers for the VPN client workspace."
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,10 @@
+[package]
+name = "vpn-platform-ios"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "iOS Network Extension integration for the VPN client."
+
+[lib]
+path = "src/lib.rs"

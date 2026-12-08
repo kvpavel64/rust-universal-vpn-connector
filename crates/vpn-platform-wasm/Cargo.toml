@@ -1,0 +1,10 @@
+[package]
+name = "vpn-platform-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WebAssembly browser-host integration for the VPN client."
+
+[lib]
+path = "src/lib.rs"

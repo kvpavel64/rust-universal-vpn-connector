@@ -1,0 +1,10 @@
+[package]
+name = "vpn-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Platform-independent contracts and capability types."
+
+[lib]
+path = "src/lib.rs"

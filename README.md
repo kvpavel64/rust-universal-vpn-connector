@@ -79,9 +79,9 @@ for the component map, message flow, and broker integration guidance.
 ## Build and test
 
 ```powershell
-cargo test --all-targets
-cargo test --doc
-cargo build --release --target x86_64-pc-windows-msvc
+cargo test --workspace --all-targets
+cargo test --workspace --doc
+cargo build --workspace --release --all-targets
 ```
 
 The unit and integration tests do not require a real subscription or sing-box executable.
@@ -171,3 +171,21 @@ routing, balancers, and burst observatory settings.
 
 Internal modules use the same domain-scoped prelude convention to avoid long, scattered
 crate-root import lists.
+
+## Workspace and platform roadmap
+
+The repository is organized as a Cargo workspace. The root `vpn-client` package remains
+the public facade for compatibility; domain and platform crates are being introduced
+incrementally under `crates/`.
+
+Platform adapter crates are scaffolded for Windows, Linux, macOS, Android, iOS, and
+WebAssembly. They do not yet provide native platform functionality. The corresponding
+opt-in features are `platform-windows`, `platform-linux`, `platform-macos`,
+`platform-android`, `platform-ios`, and `platform-wasm`. Enable only the adapter
+matching the intended target. Cargo features are explicit and are not selected
+automatically from the target triple.
+
+WebAssembly support is intended for browser-compatible networking and cannot provide
+TUN or system route management. Android and iOS require host-application integration
+(`VpnService` and Network Extension respectively). These capabilities will be added in
+separate implementation changes; this workspace change only establishes package boundaries.

@@ -1,14 +1,49 @@
-[package]
-name = "vpn-client"
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "crates/vpn-core",
+    "crates/vpn-utils",
+    "crates/vpn-macros",
+    "crates/vpn-transports",
+    "crates/vpn-protocols",
+    "crates/vpn-subscription",
+    "crates/vpn-inbound",
+    "crates/vpn-platform",
+    "crates/vpn-platform-windows",
+    "crates/vpn-platform-linux",
+    "crates/vpn-platform-macos",
+    "crates/vpn-platform-android",
+    "crates/vpn-platform-ios",
+    "crates/vpn-platform-wasm",
+]
+
+[workspace.package]
 version = "0.3.1"
 edition = "2021"
 rust-version = "1.78"
-description = "Composable async proxy client for Windows, backed by sing-box"
 license = "MIT"
+
+[package]
+name = "vpn-client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Composable async proxy client with a platform-extensible workspace"
+license.workspace = true
 
 [lib]
 name = "vpn_client"
 path = "src/lib.rs"
+
+[features]
+default = []
+platform-windows = ["dep:vpn-platform-windows"]
+platform-linux = ["dep:vpn-platform-linux"]
+platform-macos = ["dep:vpn-platform-macos"]
+platform-android = ["dep:vpn-platform-android"]
+platform-ios = ["dep:vpn-platform-ios"]
+platform-wasm = ["dep:vpn-platform-wasm"]
 
 [dependencies]
 async-trait = "0.1"
@@ -21,6 +56,13 @@ thiserror = "2"
 tokio = { version = "1", features = ["process", "fs", "net", "time", "sync", "macros", "rt-multi-thread"] }
 url = "2"
 uuid = { version = "1", features = ["v4", "v6", "serde", "rng", "std"] }
+
+vpn-platform-windows = { path = "crates/vpn-platform-windows", optional = true }
+vpn-platform-linux = { path = "crates/vpn-platform-linux", optional = true }
+vpn-platform-macos = { path = "crates/vpn-platform-macos", optional = true }
+vpn-platform-android = { path = "crates/vpn-platform-android", optional = true }
+vpn-platform-ios = { path = "crates/vpn-platform-ios", optional = true }
+vpn-platform-wasm = { path = "crates/vpn-platform-wasm", optional = true }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["full"] }

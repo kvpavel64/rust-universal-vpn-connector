@@ -1,0 +1,10 @@
+[package]
+name = "vpn-platform-android"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Android VpnService and TUN integration for the VPN client."
+
+[lib]
+path = "src/lib.rs"

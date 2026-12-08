@@ -1,0 +1,10 @@
+[package]
+name = "vpn-transports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Network transport implementations for the VPN client."
+
+[lib]
+path = "src/lib.rs"
