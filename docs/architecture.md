@@ -67,14 +67,13 @@ handle owns the running resource and must stop it in `stop` or on drop.
   documents, message routing, and generated inbound configuration.
 - `tests/architecture.rs` uses fake source/parser/engine adapters to exercise the facade and
   actor without network access or a real proxy executable.
-- `cargo test --all-targets` runs unit, integration, and example compilation tests.
-- `cargo test --doc` runs the crate-level usage example.
+- `cargo test --workspace --all-targets` runs unit, integration, and example compilation tests.
+- `cargo test --workspace --doc` runs documentation tests.
 
 The parser deliberately supports common share-link forms, not every vendor-specific
 subscription dialect. For production use, add fixtures from the subscription providers you
 intend to support and test the emitted sing-box configuration against the exact sing-box
 version you ship.
-
 
 ## Typed message envelope
 
@@ -101,3 +100,37 @@ request timeout, actor termination, invalid node selection, and engine lifecycle
 Actor responses carry a stable error kind so known domain failures (for example, `AlreadyRunning`
 and `NodeIndex`) remain typed after crossing the message boundary. Unknown engine failures are
 returned as `RemoteEngineFailure` or `RemoteActorFailure` with the original diagnostic string.
+
+## Cargo workspace and platform boundaries
+
+The repository is a Cargo workspace. The existing `vpn-client` package remains at the
+repository root and acts as the compatibility facade, preserving the `vpn_client` crate
+name and existing examples while the internal modules are extracted incrementally.
+
+The workspace boundaries are:
+
+- `vpn-core`: shared domain types and contracts.
+- `vpn-utils`: narrowly scoped shared utilities.
+- `vpn-macros`: procedural macros, kept independent from runtime crates.
+- `vpn-transports` and `vpn-protocols`: transport and proxy-protocol implementations.
+- `vpn-subscription` and `vpn-inbound`: subscription handling and local inbound protocols.
+- `vpn-platform`: platform-neutral system integration contracts.
+- `vpn-platform-windows`, `vpn-platform-linux`, `vpn-platform-macos`,
+  `vpn-platform-android`, `vpn-platform-ios`, and `vpn-platform-wasm`: platform adapters.
+
+The new crates are currently boundary scaffolds. Existing implementation remains in the
+root facade in this change; no protocol engine, TUN implementation, Android service, iOS
+Network Extension, or browser transport is claimed to be implemented by the new packages.
+
+The facade exposes opt-in Cargo features named `platform-windows`, `platform-linux`,
+`platform-macos`, `platform-android`, `platform-ios`, and `platform-wasm`. Features
+are explicit selections: Cargo does not automatically enable a feature based on
+`target_os` or `target_arch`. Platform crates will additionally use target-specific
+dependencies and `cfg` gates as their implementations are introduced. Select only the
+adapter appropriate for the build target.
+
+WebAssembly is a browser-host target, not a full system VPN target. Browser builds cannot
+create TUN devices or modify host routes and are constrained by browser networking APIs.
+Android system VPN integration will be implemented through the Android `VpnService`
+boundary; iOS integration requires the appropriate Network Extension host application and
+entitlements.

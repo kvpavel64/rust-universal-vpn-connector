@@ -1,0 +1,10 @@
+[package]
+name = "vpn-protocols"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Proxy protocol implementations for the VPN client."
+
+[lib]
+path = "src/lib.rs"

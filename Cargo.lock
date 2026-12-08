@@ -1121,7 +1121,69 @@ dependencies = [
  "tokio",
  "url",
  "uuid",
+ "vpn-platform-android",
+ "vpn-platform-ios",
+ "vpn-platform-linux",
+ "vpn-platform-macos",
+ "vpn-platform-wasm",
+ "vpn-platform-windows",
 ]
+
+[[package]]
+name = "vpn-core"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-inbound"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-macros"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-platform"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-platform-android"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-platform-ios"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-platform-linux"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-platform-macos"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-platform-wasm"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-platform-windows"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-protocols"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-subscription"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-transports"
+version = "0.3.1"
+
+[[package]]
+name = "vpn-utils"
+version = "0.3.1"
 
 [[package]]
 name = "want"
